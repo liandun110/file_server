@@ -1,0 +1,11 @@
+# 项目功能
+
+接受从设备b发送的文件到本设备a，本设备a返回文件url到设备b。
+
+# 技术路线
+
+fastapi
+
+# vide coding 要求
+
+不要执行 pip 安装、python 执行操作。

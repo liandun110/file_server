@@ -1,5 +1,5 @@
 import os
-from fastapi import FastAPI, File, UploadFile, HTTPException
+from fastapi import FastAPI, File, UploadFile, HTTPException, Request
 from fastapi.responses import JSONResponse, FileResponse
 from datetime import datetime
 import uuid
@@ -19,7 +19,7 @@ def read_root():
     return {"message": "File Server is running!"}
 
 @app.post("/upload")
-async def upload_file(file: UploadFile = File(...)):
+async def upload_file(request: Request, file: UploadFile = File(...)):
     """
     Upload a file from device B and get back a URL to access it
     """
@@ -34,8 +34,8 @@ async def upload_file(file: UploadFile = File(...)):
             content = await file.read()
             f.write(content)
         
-        # Generate the URL for the uploaded file
-        file_url = f"http://localhost:8002/files/{unique_filename}"
+        # Generate the URL for the uploaded file using request information
+        file_url = f"{request.base_url}files/{unique_filename}"
         
         return JSONResponse(
             status_code=200,
@@ -67,4 +67,4 @@ async def download_file(filename: str):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8002)
+    uvicorn.run(app, host="0.0.0.0", port=8003)
